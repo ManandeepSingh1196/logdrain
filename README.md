@@ -34,9 +34,6 @@ stdin (JSON lines) → ingest.Reader → parser.LogEntry → detector.State.Upda
 ```bash
 go build ./...
  
-# generate synthetic traffic (background noise + injected attack patterns)
-go run ./cmd/gen > testdata/sample_access.log
- 
 # run the detector over it
 go run ./cmd/logdrain < testdata/sample_access.log
  
