@@ -58,7 +58,7 @@ func (s *State) Update(entry parser.LogEntry) {
 		stats.TotalErrors++
 	}
 
-	if (entry.Status == 401 || entry.Status == 403 && isAuthPath(entry.URI)) {
+	if (entry.Status == 401 || entry.Status == 403) && isAuthPath(entry.URI) {
 		stats.LoginFailures = append(stats.LoginFailures, entry.Timestamp)
 	}
 
